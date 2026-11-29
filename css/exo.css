@@ -4,10 +4,12 @@
     box-sizing: border-box;
 }
 
+h1{
+    background-color: blue;
+}
 
-
-@media screen and (max-width:768px){
-    .sidebar{
-        display: none;
+@media screen  and (max-width:600px){
+    h1{
+       background-color: red
     }
 }
