@@ -23,7 +23,7 @@ const client = createClient({
 
 
 const app= express();
-
+app.set('view engine', 'ejs')
 app.use(
     session({
     secret: process.env.SECRET,
@@ -266,6 +266,7 @@ app.post("/sign_in_yuser", async (req,res)=>{
  }
 })
 app.use(express.static(__dirname));
+
 app.get("/api/me/photo", requireAuth, async (req, res) => {
     try {
         const result = await client.execute({
@@ -299,6 +300,33 @@ app.get("/api/me/photo", requireAuth, async (req, res) => {
         return res.sendStatus(500);
     }
 });
+
+app.get("/profile_yuser",requireAuth,async (req,res)=>{
+     try {
+        const result = await client.execute({
+            sql: "SELECT first_name, last_name, user_classe, user_filiere, date_of_birth, description FROM ynoubliables_user WHERE email = ?",
+            args: [req.user.email]
+        });
+        const user= result.rows[0]
+          if (!user) {
+            return res.sendStatus(404);
+        }
+       const data= {
+        fname: user.first_name,
+        lname:user.last_name,
+        description:user.description,
+        classe:user.user_classe,
+        filiere:user.user_filiere,
+        date_of_birth:user.date_of_birth
+
+       }
+       res.render("profile.ejs",data);
+        
+    }catch (e){
+       console.log(e) 
+       res.sendStatus(500)
+    }
+});
 if (require.main === module) {
     app.listen(PORT, () => {
         console.log(`Server is running at ${PORT}`);
@@ -306,4 +334,3 @@ if (require.main === module) {
 }
 
 module.exports = { app };
- 
