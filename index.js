@@ -286,7 +286,7 @@ app.get("/api/me/photo", requireAuth, async (req, res) => {
 
         const fileType = await fileTypeFromBuffer(buffer);
 
-        const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+        const allowedTypes = ["image/jpeg", "image/png", "image/webp","image/heic"];
 
         if (!fileType || !allowedTypes.includes(fileType.mime)) {
             return res.sendStatus(415);

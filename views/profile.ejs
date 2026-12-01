@@ -11,13 +11,13 @@
 
    <div class="profile-intro">
 
-   <h1> <%= fname %> <%= lname %>: <%= user_classe%> </h1>
-   <img src="./20260917-informatique-abbas-andy.jpg" class="profile-photo" height="400px" >
+   <h1> <%= fname %> <%= lname %>: <%= classe%> </h1>
+   <img src="/api/me/photo" class="profile-photo" height="400px" >
     <hr>
     </div>
 
     <h2>Description :</h2>
-   <p class="profile-description"><%= desscription %>
-<h2>Date de naissance: 02/01/2007 </h2>
+   <p class="profile-description"><%= description %></p>
+<h2>Date de naissance: <%=date_of_birth%> </h2>
 </body>
 </html>
