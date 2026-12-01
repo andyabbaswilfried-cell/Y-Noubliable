@@ -265,7 +265,7 @@ app.post("/sign_in_yuser", async (req,res)=>{
     res.sendStatus(500);
  }
 })
-app.use(express.static(__dirname));
+
 
 app.get("/api/me/photo", requireAuth, async (req, res) => {
     try {
@@ -327,6 +327,7 @@ app.get("/profile_yuser",requireAuth,async (req,res)=>{
        res.sendStatus(500)
     }
 });
+app.use(express.static(__dirname));
 if (require.main === module) {
     app.listen(PORT, () => {
         console.log(`Server is running at ${PORT}`);
