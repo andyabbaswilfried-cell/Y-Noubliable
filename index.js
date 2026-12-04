@@ -9,7 +9,7 @@ const saltRounds=10;
 const multer = require('multer')
 const storage = multer.memoryStorage()
 const upload = multer({ storage: storage })
-
+const convert = require("heic-convert");
 const PORT = process.env.PORT || 3000;
 
 const sendMail = require("./mailer");
@@ -196,13 +196,35 @@ app.post("/create_user_account",upload.single('yphoto'),async(req,res)=>{
     // Hashing successful, 'hash' contains the hashed password
     
      try{
+         if (!req.file) {
+        return res.sendStatus(400);
+    }
 
+    const { fileTypeFromBuffer } = await import("file-type");
+
+    let photo_de_profil = req.file.buffer;
+
+    const fileType = await fileTypeFromBuffer(photo_de_profil);
+
+        if (fileType?.mime === "image/heic") {
+    photo_de_profil = Buffer.from(await convert({
+        buffer: photo_de_profil,
+        format: "JPEG",
+        quality: 0.8
+    }));
+} else if (!["image/jpeg", "image/png", "image/webp"].includes(fileType?.mime)) {
+    return res.sendStatus(415);
+}
         const description = req.body["description"]; 
         const user_classe = req.body["classe"];
         const date_of_birth = req.body["date_of_birth"]
-        const photo_de_profil =req.file.buffer;
+   
         const user_filiere = req.body["filiere"];
         const email_acceptation = req.body["interested_in_updates"];
+        console.log(
+    "Final format:",
+    await fileTypeFromBuffer(photo_de_profil)
+);
       await   client.execute({
             sql:"INSERT INTO ynoubliables_user(email,first_name,last_name,password,description,photo_de_profil,user_classe,user_filiere,email_acceptation,date_of_birth) VALUES(?,?,?,?,?,?,?,?,?,?)",
             args:[email,first_name,last_name,hash,description,photo_de_profil,user_classe,user_filiere,email_acceptation,date_of_birth]
@@ -332,7 +354,7 @@ app.get("/profile_yuser",requireAuth,async (req,res)=>{
 app.get("/classes/:filiere/:classe",requireAuth,async(req,res)=>{
     try{
         const result = await client.execute({
-            sql: "SELECT first_name, last_name, user_classe, user_filiere, date_of_birth, description FROM ynoubliables_user WHERE user_filiere = ? AND user_classe = ? ORDER BY LOWER(last_name), LOWER(first_name)",
+            sql: "SELECT first_name, last_name, user_classe, user_filiere, date_of_birth, description FROM ynoubliables_user WHERE user_filiere= ? AND user_classe =?",
             args: [req.params.filiere,req.params.classe]
         });
       

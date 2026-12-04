@@ -13,7 +13,7 @@
         <div class="student-grid">
             <% students.forEach(student => { %>
             <div class="profile-card">
-                <a href="élèves/andy.html"><img src="photosB1/Andy.png" alt="Andy Abbas" width="100" class="profile-card__image"></a>
+                <a href="élèves/andy.html"><img src="/api/students/<%=student.id%>/photo" alt="<%=student.first_name%> <%=student.last_name%>" width="100" class="profile-card__image"></a>
                 <p class="profile-card__detail"><%=student.user_filiere%></p>
                 <h2 class="profile-card__name"><%=student.first_name%> <%=student.last_name%></h2>
 
