@@ -53,6 +53,10 @@
     color: #000;
 }
 
+.profile-card__description {
+    white-space: pre-line;
+}
+
 .profile-card__name {
     color: #168ba5;
 }
