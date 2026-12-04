@@ -332,7 +332,7 @@ app.get("/profile_yuser",requireAuth,async (req,res)=>{
 app.get("/classes/:filiere/:classe",requireAuth,async(req,res)=>{
     try{
         const result = await client.execute({
-            sql: "SELECT first_name, last_name, user_classe, user_filiere, date_of_birth, description FROM ynoubliables_user WHERE user_filiere= ? AND user_classe =?",
+            sql: "SELECT first_name, last_name, user_classe, user_filiere, date_of_birth, description FROM ynoubliables_user WHERE user_filiere = ? AND user_classe = ? ORDER BY LOWER(last_name), LOWER(first_name)",
             args: [req.params.filiere,req.params.classe]
         });
       
