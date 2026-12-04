@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%=classe%> <%=filiere  %></title>
+</head>
+<body>
+    <% students.forEach(student => { %>
+    
+     <div class="profile-card">
+                <a href="élèves/andy.html"><img src="photosB1/Andy.png" alt="Andy Abbas" width="100" class="profile-card__image"></a>
+                <p class="profile-card__detail"><%=student.user_filiere%></p>
+                <h2 class="profile-card__name"><%=student.first_name%> <%=student.last_name%></h2>
+            
+
+                <p class="profile-card__detail"><%=student.description%></p>
+                <a href="#classe" class="social-link" aria-label="Instagram de Andy Abbas"><svg class="social-icon" aria-hidden="true"><use href="#icone-instagram"></use></svg></a>
+        </div>
+    <% }) %>
+</body>
+</html>

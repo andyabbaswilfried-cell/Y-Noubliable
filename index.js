@@ -327,6 +327,30 @@ app.get("/profile_yuser",requireAuth,async (req,res)=>{
        res.sendStatus(500)
     }
 });
+
+
+app.get("/classes/:filiere/:classe",requireAuth,async(req,res)=>{
+    try{
+        const result = await client.execute({
+            sql: "SELECT first_name, last_name, user_classe, user_filiere, date_of_birth, description FROM ynoubliables_user WHERE user_filiere= ? AND user_classe =?",
+            args: [req.params.filiere,req.params.classe]
+        });
+      
+       
+       
+
+       
+    res.render("classe.ejs", {
+    students: result.rows,
+    classe:req.params.classe,
+    filiere:req.params.filiere,
+});
+        
+    }catch (e){
+       console.log(e) 
+       res.sendStatus(500)
+    }
+});
 app.use(express.static(__dirname));
 if (require.main === module) {
     app.listen(PORT, () => {
