@@ -322,7 +322,39 @@ app.get("/api/me/photo", requireAuth, async (req, res) => {
         return res.sendStatus(500);
     }
 });
+app.get("/api/students/:id/photo", requireAuth, async (req, res) => {
+    try {
+        const result = await client.execute({
+            sql: "SELECT photo_de_profil FROM ynoubliables_user WHERE ID = ?",
+            args: [req.params.id]
+        });
 
+        const user = result.rows[0];
+
+        if (!user || !user.photo_de_profil) {
+            return res.sendStatus(404);
+        }
+
+        const { fileTypeFromBuffer } = await import("file-type");
+
+        const buffer = Buffer.from(user.photo_de_profil);
+
+        const fileType = await fileTypeFromBuffer(buffer);
+
+        const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+        if (!fileType || !allowedTypes.includes(fileType.mime)) {
+            return res.sendStatus(415);
+        }
+
+        res.type(fileType.mime);
+        return res.send(buffer);
+
+    } catch (e) {
+        console.error(e);
+        return res.sendStatus(500);
+    }
+});
 app.get("/profile_yuser",requireAuth,async (req,res)=>{
      try {
         const result = await client.execute({
@@ -354,7 +386,7 @@ app.get("/profile_yuser",requireAuth,async (req,res)=>{
 app.get("/classes/:filiere/:classe",requireAuth,async(req,res)=>{
     try{
         const result = await client.execute({
-            sql: "SELECT first_name, last_name, user_classe, user_filiere, date_of_birth, description FROM ynoubliables_user WHERE user_filiere= ? AND user_classe =?",
+             sql: "SELECT ID AS id, first_name, last_name, user_classe, user_filiere, description FROM ynoubliables_user WHERE user_filiere = ? AND user_classe = ?",
             args: [req.params.filiere,req.params.classe]
         });
       
